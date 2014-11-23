@@ -7,6 +7,17 @@ angular.module('newsManagerApp')
       'link': '/'
     }];
 
+    $scope.menuAdmin = [{
+      'title': 'Fontes',
+      'link': '/fontes'
+    }, {
+      'title': 'Notícias',
+      'link': '/noticias'
+    }, {
+      'title': 'Relatórios',
+      'link': '/relatorios'
+    }];
+
     $scope.isCollapsed = true;
     $scope.isLoggedIn = Auth.isLoggedIn;
     $scope.isAdmin = Auth.isAdmin;

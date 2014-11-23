@@ -1,0 +1,73 @@
+<div ng-include="'components/navbar/navbar.html'"></div>
+
+<div class="container">
+  <div class="row">
+    <div class="col-lg-12">
+      <h1 class="page-header">Gerencie as notícias</h1>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-12">
+      Escolha uma fonte:
+      <select ng-model="selectedSource" ng-options="source.name for source in sources">
+      </select>
+    </div>
+  </div>
+  <div class="row" ng-show="news.length">
+    <div class="col-lg-12">
+      <table class="table table-striped">
+        <tr>
+          <th>Texto</th>
+          <th>Fonte</th>
+          <th>Data</th>
+          <th></th>
+        </tr>
+      <tr ng-repeat="snews in news">
+        <td>
+          <a href="{{snews.link}}" target="_blank">
+            <h4 class="media-heading">{{snews.title}}</h4>
+            {{snews.description}}
+          </a>
+        </td>
+        <td>{{snews.source}}</td>
+        <td>{{snews.date*1000 | date:'dd/MM/yyyy HH:mm'}}</td>
+        <td><button type="button" class="close" ng-click="deleteTestimonial(snews)">&times;</button></td>
+      </tr>
+      </table>
+    </div>
+  </div>
+  <div class="row" ng-show="selectedSource">
+    <div class="col-lg-12">
+      <form class="thing-form">
+        <label>Adicione:</label>
+        <p class="input-group">
+          <div id="div_start">
+            <button ng-click="toggleListening()" style="display: inline-block; float: right;">
+              <i ng-show="!listening" class="fa fa-microphone"></i>
+              <i ng-show="listening" class="fa fa-microphone-slash"></i>
+            </button>
+          </div>
+          <textarea rows="5" cols="70" class="form-control" placeholder="Adicione o discurso aqui" ng-model="newTestimonial.text"></textarea>
+          <div class="radio">
+            <label>
+              <input type="radio" ng-model="newTestimonial.gender" value="homem" checked>
+              Homem
+            </label>
+          </div>
+          <div class="radio">
+            <label>
+              <input type="radio" ng-model="newTestimonial.gender" value="mulher">
+              Mulher
+            </label>
+          </div>
+          <span class="input-group-btn">
+            <button type="submit" class="btn btn-primary" ng-click="addTestimonial()">Adicionar</button>
+          </span>
+        </p>
+        {{spokenWords}}
+      </form>
+    </div>
+  </div>
+</div>
+
+<div ng-include="'components/footer/footer.html'"></div>
