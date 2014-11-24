@@ -10,15 +10,30 @@
 'use strict';
 
 var _ = require('lodash');
+var DynamoDBModel = require('dynamodb-model');
+
+var newsSchema = new DynamoDBModel.Schema({
+  link: {
+    type: String,
+    key: 'hash'
+  },
+  source: String,
+  title: String,
+  description: String,
+  date: Number,
+  pred_prob: Number,
+  pred_label: String,
+  real_label: String
+});
+
 var News = require('./news.model');
-var AWS = require('aws-sdk');
-var db = new AWS.DynamoDB();
 
 // Get list of news
 exports.index = function(req, res) {
+  News = new DynamoDBModel.Model('news', newsSchema);
   News.scan({}, {Limit: 100}, function (err, data) {
     if (err) { return handleError(res, err); } 
-    else { res.send(data); }
+    return res.json(200, data);
   });
 };
 

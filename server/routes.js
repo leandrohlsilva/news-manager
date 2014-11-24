@@ -10,8 +10,8 @@ module.exports = function(app) {
 
   // Insert routes below
   app.use('/api/users', require('./api/user'));
-  app.use('/api/sources', require('./api/source'));
   app.use('/api/news', require('./api/news'));
+  app.use('/api/sources', require('./api/source'));
 
   app.use('/auth', require('./auth'));
   

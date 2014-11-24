@@ -8,27 +8,28 @@
   </div>
   <div class="row">
     <div class="col-lg-12">
-      Escolha uma empresa:
-      <select ng-model="selectedEnterprise" ng-options="enterprise.name for enterprise in enterprises">
+      Escolha uma fonte:
+      <select ng-model="selectedSource" ng-options="source.name for source in sources">
       </select>
     </div>
   </div>
-  <div ng-show="selectedEnterprise">
+  <div ng-show="selectedSource">
 	  <div class="row">
 	    <div class="col-lg-4">
-	      Resumo da empresa
+	      Resumo da fonte
 	    </div>
 	    <div class="col-lg-8">
-	      <h4 class="text-center">Distribuição das Tags</h4>
+	      <h4 class="text-center">Distribuição das Valências</h4>
 	      <d3chart chart-id="distributionId2" data="distributionData" type="pie" height="400"></d3chart>
 	    </div>
 	  </div>
 	  <div class="row">
 	  	<div class="col-lg-6">
+	  		<h4 class="text-center">Distribuição ao longo do tempo</h4>
 	  		<d3chart chart-id="distributionId3" data="multiBarData" type="multiBar" height="400"></d3chart>
 	  	</div>
 	  	<div class="col-lg-6">
-	  		<h4 class="text-center">Distribuição por sexo</h4>
+	  		<h4 class="text-center">Distribuição por localidade</h4>
 	  		<d3chart chart-id="distributionId4" data="multiBarHorizontalData" type="multiBarHorizontal" height="400"></d3chart>
 	  	</div>
 	  </div>

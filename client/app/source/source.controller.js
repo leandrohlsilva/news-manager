@@ -5,6 +5,7 @@ angular.module('newsManagerApp')
     $scope.awesomeThings = [];
 
     $http.get('/api/sources').success(function(awesomeThings) {
+      console.log(awesomeThings);
       $scope.awesomeThings = awesomeThings;
       socket.syncUpdates('source', $scope.awesomeThings);
     });

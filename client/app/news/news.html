@@ -17,12 +17,16 @@
     <div class="col-lg-12">
       <table class="table table-striped">
         <tr>
+          <th></th>
           <th>Texto</th>
           <th>Fonte</th>
           <th>Data</th>
           <th></th>
         </tr>
       <tr ng-repeat="snews in news">
+        <td>
+          <button ng-repeat="label in selectedSource.labels" type="button" class="btn btn-default" ng-class="{true: 'btn-success', false:''}[snews.pred_label == label]">{{label}}</button>
+        </td>
         <td>
           <a href="{{snews.link}}" target="_blank">
             <h4 class="media-heading">{{snews.title}}</h4>
@@ -34,38 +38,6 @@
         <td><button type="button" class="close" ng-click="deleteTestimonial(snews)">&times;</button></td>
       </tr>
       </table>
-    </div>
-  </div>
-  <div class="row" ng-show="selectedSource">
-    <div class="col-lg-12">
-      <form class="thing-form">
-        <label>Adicione:</label>
-        <p class="input-group">
-          <div id="div_start">
-            <button ng-click="toggleListening()" style="display: inline-block; float: right;">
-              <i ng-show="!listening" class="fa fa-microphone"></i>
-              <i ng-show="listening" class="fa fa-microphone-slash"></i>
-            </button>
-          </div>
-          <textarea rows="5" cols="70" class="form-control" placeholder="Adicione o discurso aqui" ng-model="newTestimonial.text"></textarea>
-          <div class="radio">
-            <label>
-              <input type="radio" ng-model="newTestimonial.gender" value="homem" checked>
-              Homem
-            </label>
-          </div>
-          <div class="radio">
-            <label>
-              <input type="radio" ng-model="newTestimonial.gender" value="mulher">
-              Mulher
-            </label>
-          </div>
-          <span class="input-group-btn">
-            <button type="submit" class="btn btn-primary" ng-click="addTestimonial()">Adicionar</button>
-          </span>
-        </p>
-        {{spokenWords}}
-      </form>
     </div>
   </div>
 </div>

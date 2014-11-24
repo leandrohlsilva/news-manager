@@ -1,12 +1,14 @@
 'use strict';
 
-var mongoose = require('mongoose'),
-    Schema = mongoose.Schema;
+var DynamoDBModel = require('dynamodb-model');
 
-var EnterpriseSchema = new Schema({
+var newsSourceSchema = new DynamoDBModel.Schema({
+  link: {
+    type: String,
+    key: 'hash'
+  },
   name: String,
-  location: String,
-  active: Boolean
+  labels: [String]
 });
 
-module.exports = mongoose.model('Source', EnterpriseSchema);
+module.exports = new DynamoDBModel.Model('news_source', newsSourceSchema);

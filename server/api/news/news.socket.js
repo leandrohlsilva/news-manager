@@ -7,6 +7,7 @@
 var news = require('./news.model');
 
 exports.register = function(socket) {
+  news = require('./news.model');
   news.schema.post('save', function (doc) {
     onSave(socket, doc);
   });

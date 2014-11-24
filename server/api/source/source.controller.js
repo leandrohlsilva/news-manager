@@ -10,37 +10,51 @@
 'use strict';
 
 var _ = require('lodash');
-var Enterprise = require('./source.model');
+var DynamoDBModel = require('dynamodb-model');
+
+var newsSourceSchema = new DynamoDBModel.Schema({
+  link: {
+    type: String,
+    key: 'hash'
+  },
+  name: String,
+  labels: [String]
+});
+var Source = require('./source.model');
 
 // Get list of enterprise
 exports.index = function(req, res) {
-  Enterprise.find(function (err, things) {
+  Source = new DynamoDBModel.Model('news_source', newsSourceSchema);
+  Source.scan({}, {Limit: 100}, function (err, sources) {
     if(err) { return handleError(res, err); }
-    return res.json(200, things);
+    return res.json(200, sources);
   });
 };
 
 // Get a single enterprise
 exports.show = function(req, res) {
-  Enterprise.findById(req.params.id, function (err, thing) {
+  /*Source.findById(req.params.id, function (err, thing) {
     if(err) { return handleError(res, err); }
     if(!thing) { return res.send(404); }
     return res.json(thing);
-  });
+  });*/
+  return res.json(null);
 };
 
-// Creates a new enterprise in the DB.
+// Creates a new source in the DB.
+//TODO: include onSave function
 exports.create = function(req, res) {
-  Enterprise.create(req.body, function(err, thing) {
+  /*Source.create(req.body, function(err, thing) {
     if(err) { return handleError(res, err); }
     return res.json(201, thing);
-  });
+  });*/
+  return res.json(201, null);
 };
 
 // Updates an existing enterprise in the DB.
 exports.update = function(req, res) {
-  if(req.body._id) { delete req.body._id; }
-  Enterprise.findById(req.params.id, function (err, thing) {
+  /*if(req.body._id) { delete req.body._id; }
+  Source.findById(req.params.id, function (err, thing) {
     if (err) { return handleError(res, err); }
     if(!thing) { return res.send(404); }
     var updated = _.merge(thing, req.body);
@@ -48,19 +62,21 @@ exports.update = function(req, res) {
       if (err) { return handleError(res, err); }
       return res.json(200, thing);
     });
-  });
+  });*/
+  return res.json(200, null);
 };
 
 // Deletes a enterprise from the DB.
 exports.destroy = function(req, res) {
-  Enterprise.findById(req.params.id, function (err, thing) {
+  /*Source.findById(req.params.id, function (err, thing) {
     if(err) { return handleError(res, err); }
     if(!thing) { return res.send(404); }
     thing.remove(function(err) {
       if(err) { return handleError(res, err); }
       return res.send(204);
     });
-  });
+  });*/
+  return res.send(204);
 };
 
 function handleError(res, err) {

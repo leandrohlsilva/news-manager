@@ -7,12 +7,13 @@
 var source = require('./source.model');
 
 exports.register = function(socket) {
-  source.schema.post('save', function (doc) {
+  source = require('./source.model');
+  source.onSave = function (doc) {
     onSave(socket, doc);
-  });
-  source.schema.post('remove', function (doc) {
+  };
+  source.onRemove = function (doc) {
     onRemove(socket, doc);
-  });
+  };
 }
 
 function onSave(socket, doc, cb) {
