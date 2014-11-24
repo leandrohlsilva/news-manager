@@ -6,3 +6,4 @@ client/bower_components
 /server/config/local.env.js
 *.DS_Store
 /server/localdb/db/*
+dist/server/localdb/db/*
