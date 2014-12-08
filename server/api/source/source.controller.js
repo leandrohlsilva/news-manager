@@ -1,10 +1,10 @@
 /**
  * Using Rails-like standard naming convention for endpoints.
- * GET     /enterprises              ->  index
- * POST    /enterprises              ->  create
- * GET     /enterprises/:id          ->  show
- * PUT     /enterprises/:id          ->  update
- * DELETE  /enterprises/:id          ->  destroy
+ * GET     /sources              ->  index
+ * POST    /sources              ->  create
+ * GET     /sources/:id          ->  show
+ * PUT     /sources/:id          ->  update
+ * DELETE  /sources/:id          ->  destroy
  */
 
 'use strict';

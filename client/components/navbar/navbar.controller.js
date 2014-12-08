@@ -14,6 +14,9 @@ angular.module('newsManagerApp')
       'title': 'Notícias',
       'link': '/noticias'
     }, {
+      'title': 'Pesquisas',
+      'link': '/pesquisas'
+    }, {
       'title': 'Relatórios',
       'link': '/relatorios'
     }];

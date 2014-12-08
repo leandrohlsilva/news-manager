@@ -33,7 +33,7 @@ angular.module('newsManagerApp')
     });
 
     $scope.updateNews = function(source) {
-      $http.get('/api/news', {params: {t: source._id}}).success(function(news) {
+      $http.get('/api/news', {params: {s: source.name}}).success(function(news) {
           $scope.news = news;
           socket.syncUpdates('news', $scope.news);
         });
