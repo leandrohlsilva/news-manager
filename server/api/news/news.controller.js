@@ -10,6 +10,8 @@
 'use strict';
 
 var _ = require('lodash');
+var AWS = require('aws-sdk');
+var db = new AWS.DynamoDB();
 var DynamoDBModel = require('dynamodb-model');
 
 var newsSchema = new DynamoDBModel.Schema({
@@ -31,10 +33,47 @@ var News = require('./news.model');
 // Get list of news
 exports.index = function(req, res) {
   News = new DynamoDBModel.Model('news', newsSchema);
-  News.scan({}, {Limit: 100}, function (err, data) {
-    if (err) { return handleError(res, err); } 
-    return res.json(200, data);
-  });
+  var source = req.param('s'); //Source may or may not be selected
+  if (source === undefined) {
+    News.scan({}, {Limit: 100}, function (err, data) {
+      if (err) { return handleError(res, err); } 
+      return res.json(200, data);
+    });
+  } else {
+    var params = {
+      TableName: 'news', /* required */
+      IndexName: 'source-date-index',
+      KeyConditions: { /* required */
+        'source': {
+          ComparisonOperator: 'EQ', /* required */
+          AttributeValueList: [
+            {
+              S: source
+            }
+          ]
+        }
+      },
+      //QueryFilter: {
+      //  'real_label': {
+      //    'ComparisonOperator': 'NULL'
+      //  }
+      //},
+      Limit: 100,
+      ReturnConsumedCapacity: 'TOTAL',
+      ScanIndexForward: false,
+      Select: 'ALL_ATTRIBUTES'
+    };
+    db.query(params, function(err, data) {
+      if (err) {
+        console.log(err, err.stack); // an error occurred
+        res.send(err);
+      }
+      else {
+        var items = data.Items.map(newsSchema.mapFromDb.bind(newsSchema));
+        res.json(items);
+      }
+    });
+  }
 };
 
 // Get a single news
@@ -82,5 +121,6 @@ exports.destroy = function(req, res) {
 };
 
 function handleError(res, err) {
+  console.log(err);
   return res.send(500, err);
 }
